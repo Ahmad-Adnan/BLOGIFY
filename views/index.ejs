@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Blogify</title>
+
+
+<link rel="stylesheet" href="/styles.css">
+
+
+</head>
+
+
+<body>
+
+
+
+<nav>
+
+<h2>
+Blogify
+</h2>
+
+
+<div>
+
+<a href="/">
+Home
+</a>
+
+
+<a href="/create">
+Create
+</a>
+
+
+<button id="themeBtn">
+🌙
+</button>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+<div class="container">
+
+
+
+<h1>
+Latest Blogs
+</h1>
+<input 
+id="search"
+placeholder="Search blogs..."
+>
+
+
+
+
+<% if(posts.length===0){ %>
+
+
+<div class="empty">
+
+
+<h2>
+No Blogs Yet
+</h2>
+
+
+<p>
+Start writing your first story.
+</p>
+
+
+<a href="/create">
+
+<button>
+Create Blog
+</button>
+
+</a>
+
+
+</div>
+
+
+
+<% } %>
+
+
+
+
+
+
+
+<% posts.reverse().forEach(post=>{ %>
+
+
+
+<div class="card">
+
+
+
+<h2>
+<%=post.title%>
+</h2>
+
+
+
+<p class="meta">
+
+By <%=post.author%> |
+
+<%=post.date%>
+
+<br>
+
+Category:
+
+<span class="tag">
+
+<%=post.category%>
+
+</span>
+
+</p>
+
+
+
+<p>
+
+<%=post.content%>
+
+</p>
+
+
+
+<div class="actions">
+
+
+
+<a href="/edit/<%=post.id%>">
+
+<button>
+Edit
+</button>
+
+</a>
+
+
+
+
+
+<form action="/delete/<%=post.id%>" method="POST">
+
+
+<button class="delete">
+
+Delete
+
+</button>
+
+
+</form>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+<% }) %>
+
+
+
+
+</div>
+
+
+
+
+
+<footer>
+
+<p>
+© 2026 Blogify | Built with Node.js & EJS
+</p>
+
+</footer>
+
+
+
+</body>
+<script>
+
+const btn=document.getElementById("themeBtn");
+
+
+btn.addEventListener("click",()=>{
+
+document.body.classList.toggle("dark");
+
+
+});
+
+const search=document.getElementById("search");
+
+
+const cards=document.querySelectorAll(".card");
+
+
+search.addEventListener("keyup",()=>{
+
+
+let value=search.value.toLowerCase();
+
+
+cards.forEach(card=>{
+
+
+let text=card.innerText.toLowerCase();
+
+
+if(text.includes(value)){
+
+card.style.display="block";
+
+}
+
+else{
+
+card.style.display="none";
+
+}
+
+
+});
+
+
+});
+
+
+</script>
+
+
+</html>
